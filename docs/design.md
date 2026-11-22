@@ -119,10 +119,10 @@ err_trace is consumed as an opam package installed from GitHub, not vendored:
 opam pin add err_trace "git+https://github.com/TheCBaH/err_trace.git#v0.0.1"
 ```
 
-`dune-project` declares `err_trace (= dev)`, because the pinned package has no
-version of its own. `elf.opam.template` adds the matching `pin-depends` entry,
-so `opam install .` resolves it with no manual step. The library is
-`err_trace` (`wrapped false`, module `Err`). Moving to a released version means
+`dune-project` declares `err_trace (>= 0.3.0)`. `elf.opam.template` adds the
+matching `pin-depends` entry, so `opam install .` resolves it with no manual
+step. The library is `err_trace.err`, the opt-in alias that keeps the module
+name `Err` (the main `err_trace` library installs only `Err_trace`). Moving to a released version means
 changing the pin, or dropping `pin-depends` once err_trace is in
 opam-repository.
 

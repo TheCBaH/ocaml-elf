@@ -4,7 +4,7 @@
 (executable
  (name gen)
  (modules gen)
- (libraries elf elf_test_support err_trace))
+ (libraries elf elf_test_support err_trace.err))
 
 (env
  (_

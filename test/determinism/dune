@@ -5,7 +5,7 @@
 (executable
  (name determinism)
  (modes exe byte js)
- (libraries elf elf_test_support err_trace))
+ (libraries elf elf_test_support err_trace.err))
 
 (rule
  (targets native.out)

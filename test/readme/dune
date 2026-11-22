@@ -16,4 +16,4 @@
 (test
  (name test_readme)
  (modules readme_example test_readme)
- (libraries elf elf.unix elf_test_support err_trace unix))
+ (libraries elf elf.unix elf_test_support err_trace.err unix))

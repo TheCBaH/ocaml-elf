@@ -8,4 +8,4 @@
  (name elf_test_support)
  (flags
   (:standard -open Elf))
- (libraries elf err_trace))
+ (libraries elf err_trace.err))
