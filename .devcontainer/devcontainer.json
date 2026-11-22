@@ -18,7 +18,8 @@
             "packages": "ocamlformat#0.28.1 js_of_ocaml-compiler",
             // Melange requires 'ocaml >= 4.14 & < 4.15', so it is installable on the 4.14
             // images only; the same devcontainer.json builds 4.14.3 through 5.x.
-            "optional-packages": "melange"
+            "optional-packages": "melange",
+            "ocaml-version-overrides": "dune#3.24.2@5.4.*"
         }
     },
     "customizations": {
