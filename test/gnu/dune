@@ -20,7 +20,7 @@
 (executables
  (names test_objects test_isa run_user run_system)
  (modules test_objects test_isa run_user run_system)
- (libraries elf elf.unix elf_test_support elf_gnu err_trace unix))
+ (libraries elf elf.unix elf_test_support elf_gnu err_trace.err unix))
 
 (rule
  (alias test-gnu)

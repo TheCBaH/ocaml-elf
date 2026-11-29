@@ -2,7 +2,8 @@ name: ci
 
 # Formatting, build and the portable suite on every leg; the GNU/QEMU tests on the 64-bit legs,
 # which are the ones whose images carry the cross binutils and QEMU. The two 32-bit legs are the
-# ones that prove 31-bit native-int safety.
+# ones that prove 31-bit native-int safety. The amd64 legs also run `make install-test`: a clean
+# opam install of the committed tree, with the err_trace pin and installed module names checked.
 
 on:
   push:
@@ -68,3 +69,7 @@ jobs:
       if: matrix.platform != 'linux/i386' && matrix.platform != 'linux/arm/v7'
       run: |
         ${{ env.EXEC }} env ELF_REQUIRE_TOOLCHAIN=1 make test-gnu test-system
+    - name: install-test
+      if: matrix.platform == 'linux/amd64'
+      run: |
+        ${{ env.EXEC }} make install-test
