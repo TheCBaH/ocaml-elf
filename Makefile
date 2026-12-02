@@ -38,14 +38,14 @@ ci: fmt-check build test
 # from elf.opam's pin-depends, as for a user. Checks the err_trace tag pin and that every installed
 # compilation unit is named Elf or Elf_*.
 install-test:
-	d=$$(mktemp -d /tmp/elf-install.XXXXXX) && git -c safe.directory='*' archive HEAD | tar -x -C "$$d" && cd "$$d" && \
+	nc=$$(opam var bin)/namespace-check && d=$$(mktemp -d /tmp/elf-install.XXXXXX) && git -c safe.directory='*' archive HEAD | tar -x -C "$$d" && cd "$$d" && \
 	  opam switch create ./sw ocaml-base-compiler.$$(opam exec -- ocamlc -version) --yes --no-install && \
 	  eval "$$(opam env --switch=./sw --set-switch)" && \
 	  opam install ./elf.opam --yes --with-test && \
 	  elf-inspect --help >/dev/null && \
 	  opam list --installed --columns=name,version,pin err_trace && \
 	  opam list --installed --columns=name,pin err_trace | grep -q "$$(sed -n 's/.*err_trace\.git#\([^"]*\)".*/\1/p' elf.opam)" && \
-	  sh scripts/namespace-check.sh --fail --prefix Elf --expect-libs scripts/namespace.expect \
+	  "$$nc" --fail --prefix Elf --expect-libs scripts/namespace.expect \
 	    "install=$$(opam var lib)/elf"; rc=$$?; \
 	  cd /; opam switch remove "$$d/sw" --yes; rm -rf "$$d"; exit $$rc
 
